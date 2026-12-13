@@ -1,20 +1,19 @@
 # EMI Calculator
 
-A simple, responsive loan EMI calculator built with plain HTML, CSS, and JavaScript.
+A responsive, single-page loan EMI calculator built with plain HTML, CSS, and JavaScript. Enter a loan amount, annual interest rate, and tenure to estimate the monthly payment and total borrowing cost.
 
 ## Features
 
-- Enter a loan amount, annual interest rate, and tenure.
-- Adjust values with synchronized sliders.
-- See the estimated monthly EMI, total interest, and total repayment in Indian rupees.
-- View a principal and interest breakdown.
-- Use the page on desktop or mobile.
+- Editable loan amount, interest rate, and tenure fields
+- Synchronized sliders for quick adjustments
+- Monthly EMI, total interest, and total repayment estimates
+- Principal and interest breakdown
+- Indian rupee formatting and responsive layout
+- No frameworks, dependencies, or build step
 
 ## Run locally
 
-Open `index.html` in a web browser. No dependencies or build step are required.
-
-To serve it locally from the project folder, run:
+Open `index.html` in a web browser, or serve the project folder with Python:
 
 ```sh
 python3 -m http.server 8000
@@ -22,14 +21,22 @@ python3 -m http.server 8000
 
 Then visit <http://localhost:8000>.
 
-## Calculation
+## EMI formula
 
-The calculator uses the standard reducing-balance EMI formula, with the annual interest rate converted to a monthly rate:
+The calculator uses the monthly reducing-balance formula:
 
 ```text
 EMI = P × r × (1 + r)^n / ((1 + r)^n − 1)
 ```
 
-Where `P` is the principal, `r` is the monthly interest rate, and `n` is the number of monthly payments. At 0% interest, EMI is calculated as `P / n`.
+`P` is the principal, `r` is the monthly interest rate (annual rate divided by 12), and `n` is the number of monthly payments. At 0% interest, the EMI is `P / n`.
 
-The displayed result is an estimate. Actual lender payments may vary due to fees, rate changes, and loan terms.
+## Publish with GitHub Pages
+
+**Live demo:** [EMI Calculator](https://kuldeepsingh8949.github.io/EMI-calculator-Task/)
+
+The page is published with GitHub Pages from the `main` branch. Its source is in the [EMI-calculator-Task GitHub repository](https://github.com/kuldeepsingh8949/EMI-calculator-Task).
+
+## Note
+
+Results are estimates using monthly reducing-balance interest. A lender's actual payment can vary with fees, rate changes, and loan terms.
